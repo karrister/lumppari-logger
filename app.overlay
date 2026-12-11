@@ -13,3 +13,17 @@
         };
     };
 };
+
+&code_partition {
+    reg = <0x27000 0x40000>;
+};
+
+&flash0 {
+    partitions {
+        logger_partition: partition@67000 {
+            compatible = "zephyr,mapped-partition";
+            label = "Logger";
+            reg = <0x67000 0x85000>;
+        };
+    };
+};
