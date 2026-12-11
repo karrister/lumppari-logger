@@ -94,7 +94,7 @@ static void sensors_thread(void *p1, void *p2, void *p3)
             printk("Temperature stored: %d mC\n", temperature_mc);
         }
 
-        k_sleep(K_SECONDS(10));
+        k_sleep(K_MINUTES(10));
     }
 }
 
