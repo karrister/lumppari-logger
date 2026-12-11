@@ -20,7 +20,8 @@ int main(void)
     printk("Lumppari Logger started!\n");
 
     while (1) {
-        k_sleep(K_SECONDS(10));
+        // TODO - integrate with flash or just remove
+        k_sleep(K_MINUTES(20));
         printk("Logger alive\n");
     }
 
