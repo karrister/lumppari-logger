@@ -1,0 +1,15 @@
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+/ {
+    one-wire {
+        compatible = "zephyr,w1-gpio";
+        gpios = <&xiao_d 2 GPIO_OPEN_DRAIN>;
+        status = "okay";
+
+        ds18b20: ds18b20 {
+            compatible = "maxim,ds18b20";
+            resolution = <12>;
+            status = "okay";
+        };
+    };
+};
