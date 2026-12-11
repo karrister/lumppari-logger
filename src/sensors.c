@@ -72,6 +72,23 @@ static void sensors_thread(void *p1, void *p2, void *p3)
             printk("DS18B20 read failed: %d\n", rc);
         }
 
+        int32_t temperature_mc =
+            temp.val1 * 1000 + temp.val2 / 1000;
+
+        struct log_entry temp_entry = {
+            .timestamp = 0,
+            .data = (uint32_t)temperature_mc,
+            .event_type = LOG_EVENT_TEMPERATURE,
+        };
+
+        ret = flash_storage_write(&temp_entry);
+
+        if (ret != 0) {
+            printk("Failed to store temperature: %d\n", ret);
+        } else {
+            printk("Temperature stored: %d mC\n", temperature_mc);
+        }
+
         k_sleep(K_SECONDS(10));
     }
 }
