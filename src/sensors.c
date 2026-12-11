@@ -10,6 +10,11 @@
 static const struct device *const ds18b20 =
     DEVICE_DT_GET(DT_NODELABEL(ds18b20));
 
+static uint32_t get_timestamp(void)
+{
+    return (uint32_t)(k_uptime_get() / 1000);
+}
+
 static void sensors_thread(void *p1, void *p2, void *p3)
 {
     ARG_UNUSED(p1);
@@ -76,7 +81,7 @@ static void sensors_thread(void *p1, void *p2, void *p3)
             temp.val1 * 1000 + temp.val2 / 1000;
 
         struct log_entry temp_entry = {
-            .timestamp = 0,
+            .timestamp = get_timestamp(),
             .data = (uint32_t)temperature_mc,
             .event_type = LOG_EVENT_TEMPERATURE,
         };
