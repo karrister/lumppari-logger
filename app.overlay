@@ -23,7 +23,7 @@
         logger_partition: partition@67000 {
             compatible = "zephyr,mapped-partition";
             label = "Logger";
-            reg = <0x67000 0x85000>;
+            reg = <0x67000 0x83000>;
         };
     };
 };
