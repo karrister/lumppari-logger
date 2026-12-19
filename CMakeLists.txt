@@ -8,4 +8,5 @@ target_sources(app PRIVATE
     src/main.c
     src/sensors.c
     src/flash_storage.c
+    src/watchdog.c
 )
