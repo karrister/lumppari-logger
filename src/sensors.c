@@ -4,6 +4,8 @@
 #include <zephyr/sys/printk.h>
 #include "flash_storage.h"
 
+#include "watchdog.h"
+
 #define SENSORS_STACK_SIZE 1024
 #define SENSORS_PRIORITY   5
 
@@ -21,7 +23,14 @@ static void sensors_thread(void *p1, void *p2, void *p3)
     ARG_UNUSED(p2);
     ARG_UNUSED(p3);
 
-    int ret = flash_storage_init();
+    int ret = watchdog_init();
+
+    if (ret < 0) {
+        printk("Watchdog init failed: %d\n", ret);
+        return;
+    }
+
+    ret = flash_storage_init();
 
     if (ret != 0) {
         printk("Flash storage init failed: %d\n", ret);
@@ -94,6 +103,7 @@ static void sensors_thread(void *p1, void *p2, void *p3)
             printk("Temperature stored: %d mC\n", temperature_mc);
         }
 
+        watchdog_feed();
         k_sleep(K_MINUTES(10));
     }
 }
