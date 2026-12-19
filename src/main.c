@@ -46,6 +46,17 @@ static void blink_thread(void *a, void *b, void *c)
         gpio_pin_set_dt(&led, LED_OFF);
         k_msleep(LED_OFF_TIME_MS);
     }
+
+    while (1) {
+        k_sleep(K_MINUTES(10));
+
+        gpio_pin_set_dt(&led, LED_ON);
+        k_msleep(LED_ON_TIME_MS);
+
+        gpio_pin_set_dt(&led, LED_OFF);
+        k_msleep(LED_OFF_TIME_MS);
+    }
+
 }
 
 K_THREAD_DEFINE(blink_tid, BLINK_LED_TID_STACK_SIZE, blink_thread,
